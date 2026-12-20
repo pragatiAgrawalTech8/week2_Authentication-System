@@ -1,6 +1,7 @@
 import express from 'express';
-import { rateLimit } from 'express-rate-limit';   // named import (the default import is deprecated)
-import { register, login } from './auth.controller.js';
+import { rateLimit } from 'express-rate-limit';
+import { register, login, getMe, logout } from './auth.controller.js';
+import { protect } from './auth.middleware.js';
 
 const router = express.Router();
 
@@ -23,10 +24,12 @@ const loginLimiter = rateLimit({
   message: { message: 'Too many login attempts. Please try again after 15 minutes.' }
 });
 
-// POST /api/auth/register
-router.post('/register', registerLimiter, register);
+// ----- Public routes -----
+router.post('/register', registerLimiter, register);   // POST /api/auth/register
+router.post('/login', loginLimiter, login);            // POST /api/auth/login
+router.post('/logout', logout);                        // POST /api/auth/logout
 
-// POST /api/auth/login
-router.post('/login', loginLimiter, login);
+// ----- Protected routes (protect runs first) -----
+router.get('/me', protect, getMe);                     // GET /api/auth/me
 
 export default router;
