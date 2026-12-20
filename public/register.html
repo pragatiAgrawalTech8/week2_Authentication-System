@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | WeIntern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="auth-card">
+    <a href="login.html" class="brand">We<span>Intern</span></a>
+    <h1>Create your account</h1>
+    <p class="subtitle">It takes less than a minute.</p>
+
+    <!-- Messages that come from the server -->
+    <div id="form-alert" role="alert" hidden></div>
+
+    <!-- novalidate: we use our own JavaScript validation -->
+    <form id="register-form" novalidate>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. pragati_01"
+               autocomplete="username" maxlength="20">
+        <small class="error-msg"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               autocomplete="email" maxlength="254">
+        <small class="error-msg"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" placeholder="Create a password"
+                 autocomplete="new-password" maxlength="64">
+          <button type="button" class="toggle-password" data-target="password"
+                  aria-pressed="false">Show</button>
+        </div>
+        <small class="error-msg"></small>
+      </div>
+
+      <!-- Updates live while the user types -->
+      <ul class="password-rules" id="password-rules" aria-live="polite">
+        <li data-rule="length">8 to 64 characters</li>
+        <li data-rule="lower">One lowercase letter</li>
+        <li data-rule="upper">One uppercase letter</li>
+        <li data-rule="number">One number</li>
+      </ul>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="confirmPassword" name="confirmPassword"
+                 placeholder="Repeat your password" autocomplete="new-password" maxlength="64">
+          <button type="button" class="toggle-password" data-target="confirmPassword"
+                  aria-pressed="false">Show</button>
+        </div>
+        <small class="error-msg"></small>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+
+  <!-- type="module" lets us import the shared helpers -->
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>
