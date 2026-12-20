@@ -50,6 +50,8 @@ if (params.get('registered') === '1') {
   showAlert(alertBox, 'success', 'Account created successfully. Please log in.');
 } else if (params.get('loggedout') === '1') {
   showAlert(alertBox, 'success', 'You have been logged out.');
+} else if (params.get('expired') === '1') {
+  showAlert(alertBox, 'error', 'Your session has expired. Please log in again.');
 }
 
 // ===== BUTTON STATE =====
@@ -84,7 +86,7 @@ form.addEventListener('submit', async (event) => {
 
   // Success: the server has already set the HttpOnly cookie
   if (ok) {
-    location.href = 'dashboard.html';
+    location.href = '/dashboard';
     return;
   }
 

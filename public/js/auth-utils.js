@@ -66,6 +66,6 @@ export function setupPasswordToggles() {
 export async function redirectIfLoggedIn() {
   const { ok } = await apiRequest('/api/auth/me');
   if (ok) {
-    location.replace('dashboard.html');
+    location.replace('/dashboard');
   }
 }
