@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 import authRoutes from './auth/auth.routes.js';
+import { protectPage } from './auth/auth.middleware.js';
 
 // Fail fast if the secret is missing or too weak
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
@@ -29,6 +30,10 @@ app.use(express.json({ limit: '10kb' }));   // parse JSON bodies, reject huge on
 app.use(cookieParser());                    // makes cookies available as req.cookies
 // Authentication routes: /api/auth/register, /api/auth/login, ...
 app.use('/api/auth', authRoutes);
+// Protected page: logged-out visitors are redirected to the login page
+app.get('/dashboard', protectPage, (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
+});
 
 // Serve the frontend from the "public" folder
 app.use(express.static(path.join(__dirname, 'public')));
