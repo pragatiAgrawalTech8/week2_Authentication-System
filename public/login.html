@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | WeIntern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="auth-card">
+    <a href="login.html" class="brand">We<span>Intern</span></a>
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to your account.</p>
+
+    <!-- Messages from the server, or "account created" -->
+    <div id="form-alert" role="alert" hidden></div>
+
+    <form id="login-form" novalidate>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               autocomplete="email">
+        <small class="error-msg"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" placeholder="Your password"
+                 autocomplete="current-password">
+          <button type="button" class="toggle-password" data-target="password"
+                  aria-pressed="false">Show</button>
+        </div>
+        <small class="error-msg"></small>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn">Log In</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
