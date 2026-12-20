@@ -1,0 +1,226 @@
+/* ===== CSS Variables ===== */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --text: #334155;
+  --border: #cbd5e1;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --font: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The hidden attribute must always win over display rules */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.6;
+  background: linear-gradient(135deg, var(--dark), #1e3a8a);
+}
+
+/* ===== Card ===== */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.brand {
+  display: block;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+.auth-card h1 {
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+/* ===== Alert banner (server messages) ===== */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+/* ===== Form fields ===== */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font);
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-group.error input {
+  border-color: var(--danger);
+}
+
+.form-group.success input {
+  border-color: var(--success);
+}
+
+.error-msg {
+  display: block;
+  min-height: 18px;           /* keeps the layout from jumping */
+  margin-top: 4px;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+/* ===== Password field with Show/Hide button ===== */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 70px;        /* space for the button */
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* ===== Live password checklist ===== */
+.password-rules {
+  list-style: none;
+  margin: -4px 0 14px;
+  font-size: 0.85rem;
+}
+
+.password-rules li {
+  color: #64748b;
+}
+
+.password-rules li::before {
+  content: "○ ";
+}
+
+.password-rules li.met {
+  color: var(--success);
+}
+
+.password-rules li.met::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+
+/* ===== Button ===== */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Link under the form ===== */
+.auth-switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
