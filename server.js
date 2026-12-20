@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import mongoose from 'mongoose';
 import connectDB from './config/db.js';
+import authRoutes from './auth/auth.routes.js';
 
 // Fail fast if the secret is missing or too weak
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
@@ -26,6 +27,8 @@ connectDB();
 app.use(helmet());                          // sets secure HTTP headers
 app.use(express.json({ limit: '10kb' }));   // parse JSON bodies, reject huge ones
 app.use(cookieParser());                    // makes cookies available as req.cookies
+// Authentication routes: /api/auth/register, /api/auth/login, ...
+app.use('/api/auth', authRoutes);
 
 // Serve the frontend from the "public" folder
 app.use(express.static(path.join(__dirname, 'public')));
@@ -56,7 +59,14 @@ app.use((err, req, res, next) => {
   if (err.type === 'entity.too.large') {
     return res.status(413).json({ message: 'Request body is too large' });
   }
-
+  // Mongoose schema validation error (a safety net behind our own validation)
+  if (err.name === 'ValidationError') {
+    const errors = {};
+    Object.values(err.errors).forEach((e) => {
+      errors[e.path] = e.message;
+    });
+    return res.status(400).json({ message: 'Validation failed', errors });
+  }
   console.error(err);   // log the real error on the server only
   res.status(500).json({ message: 'Internal server error' });
 });

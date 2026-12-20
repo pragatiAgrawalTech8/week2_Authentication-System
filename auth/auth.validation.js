@@ -55,3 +55,30 @@ export const validateRegisterInput = (body = {}) => {
 
   return { errors, values };
 };
+// Returns { errors, values } for the login form.
+// Login only checks that the input is present and is a string.
+// Password rules (length, uppercase...) are NOT checked here, because
+// telling an attacker "password must contain a number" leaks information.
+export const validateLoginInput = (body = {}) => {
+  const errors = {};
+  const { email, password } = body;
+
+  // typeof check blocks objects like { "$gt": "" } (NoSQL injection)
+  if (typeof email !== 'string' || email.trim() === '') {
+    errors.email = 'Email is required.';
+  }
+  if (typeof password !== 'string' || password === '') {
+    errors.password = 'Password is required.';
+  } else if (password.length > PASSWORD_MAX) {
+    // Avoids wasting CPU on hashing huge strings
+    errors.password = 'Invalid email or password.';
+  }
+
+  const values = {};
+  if (Object.keys(errors).length === 0) {
+    values.email = email.trim().toLowerCase();
+    values.password = password;
+  }
+
+  return { errors, values };
+};
