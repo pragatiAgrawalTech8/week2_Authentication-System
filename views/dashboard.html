@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | WeIntern</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand brand-light">We<span>Intern</span></span>
+      <button type="button" class="btn btn-logout" id="logout-btn">Log Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Message if logout fails -->
+    <div id="page-alert" role="alert" hidden></div>
+
+    <!-- ===== LOADING STATE ===== -->
+    <div class="state-box" id="loading">
+      <div class="spinner"></div>
+      <p>Loading your dashboard...</p>
+    </div>
+
+    <!-- ===== ERROR STATE (server or network problem) ===== -->
+    <div class="state-box state-error" id="error-box" hidden>
+      <p id="error-text"></p>
+      <button type="button" class="btn btn-inline" id="retry-btn">Try Again</button>
+    </div>
+
+    <!-- ===== CONTENT ===== -->
+    <section id="content" hidden>
+
+      <div class="welcome-card">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div>
+          <h1>Welcome, <span id="welcome-name"></span>!</h1>
+          <p>You are logged in. This page is protected: only signed-in users can see it.</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <h2>Username</h2>
+          <p id="info-username"></p>
+        </article>
+
+        <article class="info-card">
+          <h2>Email</h2>
+          <p id="info-email"></p>
+        </article>
+
+        <article class="info-card">
+          <h2>Member since</h2>
+          <p id="info-since"></p>
+        </article>
+
+        <article class="info-card">
+          <h2>Session expires</h2>
+          <p id="info-expires"></p>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
