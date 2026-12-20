@@ -123,6 +123,10 @@ export const getMe = (req, res) => {
       username: req.user.username,
       email: req.user.email,
       createdAt: req.user.createdAt
+    },
+    session: {
+      // "exp" in a JWT is in seconds, so we multiply by 1000 for milliseconds
+      expiresAt: new Date(req.tokenPayload.exp * 1000).toISOString()
     }
   });
 };
