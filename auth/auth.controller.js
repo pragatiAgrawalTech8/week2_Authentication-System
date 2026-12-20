@@ -2,10 +2,9 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from './user.model.js';
+import RevokedToken from './revokedToken.model.js';
 import { validateRegisterInput, validateLoginInput } from './auth.validation.js';
-
-// Name of the cookie that stores the JWT
-export const COOKIE_NAME = 'token';
+import { COOKIE_NAME, getCookieOptions } from './auth.config.js';
 
 // A fake hash used when the email does not exist.
 // We still run bcrypt.compare against it, so a missing user and a wrong password
@@ -32,13 +31,7 @@ const setAuthCookie = (res, token) => {
   const { exp } = jwt.decode(token);
   const maxAge = exp * 1000 - Date.now();      // milliseconds until the token expires
 
-  res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,                                  // JavaScript cannot read it (blocks XSS theft)
-    secure: process.env.NODE_ENV === 'production',   // HTTPS only in production
-    sameSite: 'strict',                              // not sent on cross-site requests (blocks CSRF)
-    maxAge,
-    path: '/'
-  });
+  res.cookie(COOKIE_NAME, token, { ...getCookieOptions(), maxAge });
 };
 
 // ===== REGISTER: POST /api/auth/register =====
@@ -118,5 +111,53 @@ export const login = async (req, res, next) => {
     });
   } catch (error) {
     next(error);
+  }
+};
+
+// ===== ME: GET /api/auth/me (protected) =====
+// By the time this runs, the protect middleware has already set req.user
+export const getMe = (req, res) => {
+  res.json({
+    user: {
+      id: req.user._id,
+      username: req.user.username,
+      email: req.user.email,
+      createdAt: req.user.createdAt
+    }
+  });
+};
+
+// ===== LOGOUT: POST /api/auth/logout =====
+export const logout = async (req, res, next) => {
+  try {
+    const token = req.cookies?.[COOKIE_NAME];
+
+    // Check the token, but do NOT fail if it is invalid or expired:
+    // logout should always succeed, and such a token cannot be used anyway.
+    let payload = null;
+    if (token) {
+      try {
+        payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+      } catch (error) {
+        payload = null;
+      }
+    }
+
+    // Add the token's unique id to the revoke list.
+    // upsert makes this safe to run twice (a second logout does not crash).
+    // The record is deleted automatically once the token would have expired anyway.
+    if (payload) {
+      await RevokedToken.updateOne(
+        { jti: payload.jti },
+        { $set: { expiresAt: new Date(payload.exp * 1000) } },
+        { upsert: true }
+      );
+    }
+
+    // Remove the cookie from the browser (options must match the ones used to set it)
+    res.clearCookie(COOKIE_NAME, getCookieOptions());
+    res.json({ message: 'Logged out successfully' });
+  } catch (error) {
+    next(error);   // if the revoke fails we must NOT claim that logout succeeded
   }
 };
